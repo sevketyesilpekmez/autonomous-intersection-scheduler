@@ -1,0 +1,11 @@
+{
+    "intersection": {
+        "zones": ["NW", "NE", "SW", "SE"],
+        "description": "Small test case with 2 vehicles"
+    },
+    "vehicles": [
+        {"id": "V1", "arrival_time": 0.0, "entry": "N", "exit": "S", "crossing_time": 2.0},
+        {"id": "V2", "arrival_time": 3.0, "entry": "E", "exit": "W", "crossing_time": 2.0}
+    ],
+    "simulation": {"duration_seconds": 60}
+}

@@ -1,0 +1,13 @@
+{
+    "intersection": {
+        "zones": ["NW", "NE", "SW", "SE"],
+        "description": "Edge case: All vehicles arrive simultaneously (conflict scenario)"
+    },
+    "vehicles": [
+        {"id": "V1", "arrival_time": 0.0, "entry": "N", "exit": "S", "crossing_time": 2.0},
+        {"id": "V2", "arrival_time": 0.0, "entry": "E", "exit": "W", "crossing_time": 2.0},
+        {"id": "V3", "arrival_time": 0.0, "entry": "S", "exit": "N", "crossing_time": 2.0},
+        {"id": "V4", "arrival_time": 0.0, "entry": "W", "exit": "E", "crossing_time": 2.0}
+    ],
+    "simulation": {"duration_seconds": 60}
+}

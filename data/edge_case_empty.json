@@ -1,0 +1,8 @@
+{
+    "intersection": {
+        "zones": ["NW", "NE", "SW", "SE"],
+        "description": "Edge case: Empty intersection, no vehicles"
+    },
+    "vehicles": [],
+    "simulation": {"duration_seconds": 60}
+}

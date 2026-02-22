@@ -1,0 +1,18 @@
+{
+    "intersection": {
+        "zones": ["NW", "NE", "SW", "SE"],
+        "paths": {
+            "N_to_S": ["NW", "SW"],
+            "N_to_E": ["NW", "NE"],
+            "E_to_W": ["NE", "NW"],
+            "S_to_N": ["SW", "NW"]
+        }
+    },
+    "vehicles": [
+        {"id": "V1", "arrival_time": 0.0, "entry": "N", "exit": "S", "crossing_time": 2.0},
+        {"id": "V2", "arrival_time": 0.5, "entry": "E", "exit": "W", "crossing_time": 2.0},
+        {"id": "V3", "arrival_time": 1.0, "entry": "S", "exit": "N", "crossing_time": 2.5},
+        {"id": "V4", "arrival_time": 1.2, "entry": "N", "exit": "E", "crossing_time": 3.0}
+    ],
+    "simulation": {"duration_seconds": 60}
+}

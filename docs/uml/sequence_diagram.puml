@@ -1,0 +1,100 @@
+@startuml
+skinparam backgroundColor white
+skinparam sequenceMessageAlign center
+skinparam shadowing false
+skinparam participantBackgroundColor white
+skinparam participantBorderColor black
+skinparam actorBackgroundColor white
+skinparam actorBorderColor black
+
+' Sequence Diagram: Process Vehicle Request
+
+actor User
+participant Main
+participant IntersectionScheduler
+participant HashTable
+participant LinkedList
+participant Reservation
+participant Vehicle
+
+User -> Main: Start program
+activate Main
+
+Main -> IntersectionScheduler: new IntersectionScheduler()
+activate IntersectionScheduler
+IntersectionScheduler -> HashTable: new HashTable()
+IntersectionScheduler -> LinkedList: new LinkedList()
+Main <-- IntersectionScheduler: scheduler ready
+deactivate IntersectionScheduler
+
+Main -> IntersectionScheduler: initializePaths()
+activate IntersectionScheduler
+IntersectionScheduler -> HashTable: insert("N_to_S", zones)
+IntersectionScheduler -> HashTable: insert("E_to_W", zones)
+IntersectionScheduler -> HashTable: insert(other paths...)
+Main <-- IntersectionScheduler: paths initialized
+deactivate IntersectionScheduler
+
+Main -> Main: loadVehiclesFromJSON(file)
+activate Main
+Main -> Vehicle: new Vehicle(id, arrival, ...)
+Main <-- Vehicle: vehicle created
+deactivate Main
+
+Main -> IntersectionScheduler: processVehicle(vehicle)
+activate IntersectionScheduler
+
+IntersectionScheduler -> HashTable: get(entryExit key)
+activate HashTable
+HashTable --> IntersectionScheduler: path zones
+deactivate HashTable
+
+IntersectionScheduler -> IntersectionScheduler: canSchedule(vehicle, arrivalTime)
+activate IntersectionScheduler
+
+loop for each zone in path
+    IntersectionScheduler -> LinkedList: iterate reservations
+    activate LinkedList
+    LinkedList -> Reservation: overlaps(startTime, endTime)
+    activate Reservation
+    Reservation --> LinkedList: conflict check
+    deactivate Reservation
+    LinkedList --> IntersectionScheduler: no conflict
+    deactivate LinkedList
+end
+
+IntersectionScheduler --> IntersectionScheduler: can schedule = true
+deactivate IntersectionScheduler
+
+IntersectionScheduler -> IntersectionScheduler: addReservations(vehicle, startTime)
+activate IntersectionScheduler
+
+loop for each zone in path
+    IntersectionScheduler -> Reservation: new Reservation(vehicleId, zone, time)
+    activate Reservation
+    Reservation --> IntersectionScheduler: reservation created
+    deactivate Reservation
+    
+    IntersectionScheduler -> LinkedList: pushBack(reservation)
+    activate LinkedList
+    LinkedList --> IntersectionScheduler: added
+    deactivate LinkedList
+end
+
+deactivate IntersectionScheduler
+
+IntersectionScheduler -> Vehicle: grantReservation(startTime)
+activate Vehicle
+Vehicle --> IntersectionScheduler: granted
+deactivate Vehicle
+
+Main <-- IntersectionScheduler: true (granted)
+deactivate IntersectionScheduler
+
+Main -> Main: displayResult(vehicle)
+
+User <-- Main: Show results
+
+deactivate Main
+
+@enduml

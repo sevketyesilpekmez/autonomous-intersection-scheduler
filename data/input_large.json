@@ -1,0 +1,29 @@
+{
+    "intersection": {
+        "zones": ["NW", "NE", "SW", "SE"],
+        "description": "Large stress test with 20 vehicles"
+    },
+    "vehicles": [
+        {"id": "V1", "arrival_time": 0.0, "entry": "N", "exit": "S", "crossing_time": 2.0},
+        {"id": "V2", "arrival_time": 0.2, "entry": "E", "exit": "W", "crossing_time": 2.0},
+        {"id": "V3", "arrival_time": 0.4, "entry": "S", "exit": "N", "crossing_time": 2.5},
+        {"id": "V4", "arrival_time": 0.6, "entry": "W", "exit": "E", "crossing_time": 2.0},
+        {"id": "V5", "arrival_time": 0.8, "entry": "N", "exit": "E", "crossing_time": 3.0},
+        {"id": "V6", "arrival_time": 1.0, "entry": "E", "exit": "S", "crossing_time": 3.0},
+        {"id": "V7", "arrival_time": 1.2, "entry": "S", "exit": "W", "crossing_time": 3.0},
+        {"id": "V8", "arrival_time": 1.4, "entry": "W", "exit": "N", "crossing_time": 2.0},
+        {"id": "V9", "arrival_time": 1.6, "entry": "N", "exit": "S", "crossing_time": 2.0},
+        {"id": "V10", "arrival_time": 1.8, "entry": "E", "exit": "W", "crossing_time": 2.0},
+        {"id": "V11", "arrival_time": 2.0, "entry": "S", "exit": "N", "crossing_time": 2.5},
+        {"id": "V12", "arrival_time": 2.2, "entry": "W", "exit": "E", "crossing_time": 2.0},
+        {"id": "V13", "arrival_time": 2.4, "entry": "N", "exit": "W", "crossing_time": 2.5},
+        {"id": "V14", "arrival_time": 2.6, "entry": "E", "exit": "N", "crossing_time": 2.5},
+        {"id": "V15", "arrival_time": 2.8, "entry": "S", "exit": "E", "crossing_time": 3.0},
+        {"id": "V16", "arrival_time": 3.0, "entry": "W", "exit": "S", "crossing_time": 2.5},
+        {"id": "V17", "arrival_time": 3.2, "entry": "N", "exit": "S", "crossing_time": 2.0},
+        {"id": "V18", "arrival_time": 3.4, "entry": "E", "exit": "W", "crossing_time": 2.0},
+        {"id": "V19", "arrival_time": 3.6, "entry": "S", "exit": "N", "crossing_time": 2.5},
+        {"id": "V20", "arrival_time": 3.8, "entry": "W", "exit": "E", "crossing_time": 2.0}
+    ],
+    "simulation": {"duration_seconds": 60}
+}

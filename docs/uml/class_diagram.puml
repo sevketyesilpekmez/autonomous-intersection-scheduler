@@ -1,0 +1,159 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam classMethodIconSize 0
+hide circle
+skinparam backgroundColor white
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam classFontColor black
+skinparam shadowing false
+
+' Class Diagram for Autonomous Intersection Scheduler
+
+class LinkedList<T> {
+    - Node* head_
+    - Node* tail_
+    - int size_
+    --
+    + LinkedList()
+    + ~LinkedList()
+    + pushBack(value: T): void
+    + pushFront(value: T): void
+    + popBack(): void
+    + popFront(): void
+    + front(): T&
+    + back(): T&
+    + isEmpty(): bool
+    + getSize(): int
+    + clear(): void
+}
+
+class PriorityQueue<T> {
+    - Node* root_
+    - int size_
+    --
+    + PriorityQueue()
+    + ~PriorityQueue()
+    + push(value: T): void
+    + pop(): void
+    + top(): T&
+    + isEmpty(): bool
+    + getSize(): int
+    + clear(): void
+    - heapifyUp(node: Node*): void
+    - heapifyDown(node: Node*): void
+}
+
+class HashTable<K,V> {
+    - Entry** buckets_
+    - int capacity_
+    - int size_
+    --
+    + HashTable(capacity: int)
+    + ~HashTable()
+    + insert(key: K, value: V): void
+    + remove(key: K): void
+    + get(key: K): V&
+    + contains(key: K): bool
+    + isEmpty(): bool
+    + getSize(): int
+    - hash(key: K): int
+    - resize(): void
+}
+
+class Vehicle {
+    - string id_
+    - double arrivalTime_
+    - string entryLane_
+    - string exitLane_
+    - double crossingTime_
+    - bool granted_
+    - double startTime_
+    --
+    + Vehicle(id, arrivalTime, entry, exit, crossingTime)
+    + getId(): string
+    + getArrivalTime(): double
+    + getEntryLane(): string
+    + getExitLane(): string
+    + getCrossingTime(): double
+    + isGranted(): bool
+    + getStartTime(): double
+    + grantReservation(startTime: double): void
+}
+
+class Reservation {
+    - string vehicleId_
+    - string zone_
+    - double startTime_
+    - double endTime_
+    --
+    + Reservation(vehicleId, zone, start, end)
+    + getVehicleId(): string
+    + getZone(): string
+    + getStartTime(): double
+    + getEndTime(): double
+    + conflictsWith(other: Reservation): bool
+    + overlaps(start: double, end: double): bool
+}
+
+class IntersectionScheduler {
+    - HashTable* pathMap_
+    - LinkedList<Reservation>* reservations_
+    - LinkedList<Vehicle>* processedVehicles_
+    - int grantedCount_
+    - int deniedCount_
+    --
+    + IntersectionScheduler()
+    + ~IntersectionScheduler()
+    + initializePaths(): void
+    + addPath(key: string, zones: LinkedList): void
+    + processVehicle(vehicle: Vehicle&): bool
+    + getGrantedCount(): int
+    + getDeniedCount(): int
+    + calculateThroughput(time: double): double
+    + getAverageWaitTime(): double
+    + printStatistics(): void
+    - getPath(entry: string, exit: string): LinkedList
+    - canSchedule(vehicle: Vehicle, time: double): bool
+    - addReservations(vehicle: Vehicle, time: double): void
+}
+
+class ConsoleFrontend {
+    - IntersectionScheduler* scheduler_
+    - int width_
+    - int height_
+    --
+    + ConsoleFrontend(scheduler: IntersectionScheduler*)
+    + displayIntersection(): void
+    + displayVehicles(vehicles: LinkedList): void
+    + displayStats(): void
+    + clearScreen(): void
+    + drawBox(title: string, width: int): void
+}
+
+' Relationships
+IntersectionScheduler *-- HashTable : uses
+IntersectionScheduler *-- LinkedList : uses
+IntersectionScheduler o-- Vehicle : processes
+IntersectionScheduler o-- Reservation : manages
+ConsoleFrontend --> IntersectionScheduler : visualizes
+
+note right of LinkedList
+  Doubly linked list with
+  pointer-based nodes.
+  O(1) insert/delete at ends.
+end note
+
+note right of PriorityQueue
+  Binary min-heap with
+  pointer-based tree nodes.
+  O(log n) operations.
+end note
+
+note right of HashTable
+  Chaining-based hash table.
+  O(1) average lookup.
+  Dynamic resizing.
+end note
+
+@enduml

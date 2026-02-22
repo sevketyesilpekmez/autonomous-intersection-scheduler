@@ -1,0 +1,10 @@
+{
+    "intersection": {
+        "zones": ["NW", "NE", "SW", "SE"],
+        "description": "Edge case: Single vehicle"
+    },
+    "vehicles": [
+        {"id": "V1", "arrival_time": 0.0, "entry": "N", "exit": "S", "crossing_time": 2.0}
+    ],
+    "simulation": {"duration_seconds": 60}
+}
